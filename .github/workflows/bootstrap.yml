@@ -1,0 +1,67 @@
+name: Import verified documentation source
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  import-source:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify and unpack approved source
+        run: |
+          set -euo pipefail
+          echo 'e8b2fee6bc469ccf51a8017c1aab1d34902bc89798f0da9d2125f5d1bfe9091f  source-bootstrap.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile
+          expected = set('''.gitignore
+          package-lock.json
+          package.json
+          README.md
+          assets/docs.css
+          assets/docs.js
+          assets/favicon.svg
+          assets/theme-init.js
+          content/introduction.md
+          content/pages.json
+          content/cli/authenticate.md
+          content/cli/commands.md
+          content/cli/install.md
+          content/deploy/deployments.md
+          content/deploy/domains.md
+          content/deploy/frameworks.md
+          content/deploy/github.md
+          content/deploy/zip.md
+          content/get-started/developer-beta.md
+          content/get-started/quickstart.md
+          content/reference/api.md
+          content/reference/roadmap.md
+          content/reference/security.md
+          content/reference/troubleshoot.md
+          content/reference/usage.md
+          scripts/build.mjs
+          scripts/serve.mjs
+          test/docs.test.mjs'''.splitlines())
+          with zipfile.ZipFile('source-bootstrap.zip') as z:
+              assert len(z.namelist()) == len(expected) and set(z.namelist()) == expected
+              z.extractall('.')
+          PY
+          npm run build
+          npm test
+      - name: Commit source tree to this repository only
+        run: |
+          set -euo pipefail
+          git add -- .gitignore README.md package.json package-lock.json assets content scripts test
+          git rm -- source-bootstrap.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: import verified GENZCLOUD documentation source'
+          git push origin HEAD:main
