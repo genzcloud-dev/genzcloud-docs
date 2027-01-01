@@ -1,0 +1,98 @@
+[
+  {
+    "route": "",
+    "group": "Start here",
+    "title": "Introduction",
+    "description": "Learn how GENZCLOUD helps you ship your next website."
+  },
+  {
+    "route": "get-started/quickstart",
+    "group": "Start here",
+    "title": "Quickstart",
+    "description": "Deploy your first website in a few minutes."
+  },
+  {
+    "route": "get-started/developer-beta",
+    "group": "Start here",
+    "title": "Developer Beta",
+    "description": "Understand availability, quotas and approval."
+  },
+  {
+    "route": "deploy/zip",
+    "group": "Deploy",
+    "title": "Deploy from ZIP",
+    "description": "Upload static files or a supported React/Vite source archive."
+  },
+  {
+    "route": "deploy/github",
+    "group": "Deploy",
+    "title": "Deploy from GitHub",
+    "description": "Connect a repository, choose a branch and publish."
+  },
+  {
+    "route": "deploy/frameworks",
+    "group": "Deploy",
+    "title": "Supported frameworks",
+    "description": "Prepare static HTML and eligible React/Vite projects."
+  },
+  {
+    "route": "deploy/deployments",
+    "group": "Deploy",
+    "title": "Deployments & rollback",
+    "description": "Read logs, monitor a release and restore a valid revision."
+  },
+  {
+    "route": "deploy/domains",
+    "group": "Deploy",
+    "title": "Domains & SSL",
+    "description": "Use a default domain or verify a custom domain."
+  },
+  {
+    "route": "cli/install",
+    "group": "CLI",
+    "title": "Install the CLI",
+    "description": "Install the official terminal client with Node.js."
+  },
+  {
+    "route": "cli/authenticate",
+    "group": "CLI",
+    "title": "Authenticate",
+    "description": "Connect a terminal using a scoped browser device session."
+  },
+  {
+    "route": "cli/commands",
+    "group": "CLI",
+    "title": "Command reference",
+    "description": "Create projects, deploy, and inspect status and logs."
+  },
+  {
+    "route": "reference/api",
+    "group": "Reference",
+    "title": "REST API",
+    "description": "Use public health checks and the authenticated project API."
+  },
+  {
+    "route": "reference/usage",
+    "group": "Reference",
+    "title": "Usage & limits",
+    "description": "Understand storage, traffic, builds and daily limits."
+  },
+  {
+    "route": "reference/security",
+    "group": "Reference",
+    "title": "Account & security",
+    "description": "Protect sessions, source archives and project secrets."
+  },
+  {
+    "route": "reference/troubleshoot",
+    "group": "Reference",
+    "title": "Troubleshooting",
+    "description": "Resolve common deployment and sign-in problems."
+  },
+  {
+    "route": "reference/roadmap",
+    "group": "Reference",
+    "title": "Roadmap",
+    "description": "What's available now and what's still in preview."
+  }
+]

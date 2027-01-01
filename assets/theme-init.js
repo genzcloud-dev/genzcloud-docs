@@ -1,0 +1,1 @@
+(()=>{try{const t=localStorage.getItem("genz-docs-theme");document.documentElement.dataset.theme=t||((window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");}catch{document.documentElement.dataset.theme="light";}})();
