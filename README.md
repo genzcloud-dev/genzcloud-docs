@@ -1,6 +1,6 @@
 # GENZCLOUD Docs
 
-Original, standalone developer documentation inspired by the organization of [Wasmer Docs](https://docs.wasmer.io/). No Wasmer source code, artwork or text is included. The GENZCLOUD favicon comes from the existing GENZCLOUD website.
+Original, standalone developer documentation inspired by the organization of [Wasmer Docs](https://docs.wasmer.io/). No Wasmer source code, artwork or text is included. The header wordmark and cloud/G icon are the original official GENZCLOUD website PNG assets, copied without modification. The icon is also used for the favicon and footer.
 
 ## Local development
 
