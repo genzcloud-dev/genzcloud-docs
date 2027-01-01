@@ -10,7 +10,7 @@ if(!build())process.exit(1);
 if(process.argv.includes("--watch")){
  for(const folder of ["content","assets","scripts"])(async()=>{let timer;for await(const event of watch(path.join(root,folder),{recursive:true})){clearTimeout(timer);timer=setTimeout(build,200);}})().catch(e=>console.warn("Watch unavailable:",e.message));
 }
-const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"application/javascript; charset=utf-8",".md":"text/markdown; charset=utf-8",".svg":"image/svg+xml"};
+const mime={".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"application/javascript; charset=utf-8",".md":"text/markdown; charset=utf-8",".svg":"image/svg+xml",".png":"image/png"};
 http.createServer(async(req,res)=>{try{
  let target=path.resolve(dist,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname));
  if(target!==dist&&!target.startsWith(dist+path.sep)){res.writeHead(403).end();return;}
