@@ -87,3 +87,14 @@ test("developer resources cover five real, searchable documentation sections",as
   for(const k of keywords){assert.ok(record.text.includes(k),route+": "+k);}
  }
 });
+
+test("search index URL is fingerprinted so new content replaces browser-cached data",async()=>{
+ const bytes=await readFile(path.join(dist,"assets/search-index.js"));
+ const name="search-index."+createHash("sha256").update(bytes).digest("hex").slice(0,16)+".js";
+ assert.deepEqual(await readFile(path.join(dist,"assets",name)),bytes);
+ for(const {p,html} of docs){
+  const relative="../".repeat(p.route?p.route.split("/").length:0);
+  assert.ok(html.includes('src="'+relative+'assets/'+name+'"'),p.route);
+  assert.ok(!html.includes('src="'+relative+'assets/search-index.js"'),p.route);
+ }
+});
