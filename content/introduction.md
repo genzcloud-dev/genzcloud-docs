@@ -20,6 +20,14 @@ GENZCLOUD is a developer cloud built for shipping websites without configuring y
 
 Manage [domains](/deploy/domains/), inspect [deployments and rollback](/deploy/deployments/), learn the [REST API](/reference/api/), and review [usage limits](/reference/usage/).
 
+## Developer resources
+
+- [Examples & templates](/examples/) — start with a real sample project.
+- [SDKs](/sdk/) — integrate from JavaScript or Python.
+- [Error reference](/errors/) — diagnose deployment and API failures.
+- [Registry guide](/registry/) — discover local tool commands and preview limitations.
+- [Changelog](/changelog/) — follow documented platform and tool updates.
+
 ## Get help
 
 Check [system status](https://genzcloud.site/status) if the platform is unavailable. Sign in to [GENZCLOUD](https://genzcloud.site/) to access your workspace. The [public GitHub profile](https://github.com/genzcloud-dev) contains the official CLI repository.
