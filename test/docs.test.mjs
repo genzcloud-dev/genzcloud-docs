@@ -63,3 +63,15 @@ test("intro hero presents real CLI commands and retains documentation links",()=
  assert.ok(intro.includes("get-started/quickstart/index.html"));
  for(const {p,html} of docs.slice(1))assert.ok(!html.includes('class="hero-terminal"'),p.route);
 });
+
+test("every generated page references the content-fingerprinted stylesheet",async()=>{
+ const expected=await readFile(path.join(root,"assets/docs.css"));
+ const fingerprint=createHash("sha256").update(expected).digest("hex").slice(0,16);
+ const name="docs."+fingerprint+".css";
+ assert.deepEqual(await readFile(path.join(dist,"assets",name)),expected);
+ for(const {p,html} of docs){
+  const relative="../".repeat(p.route?p.route.split("/").length:0);
+  assert.ok(html.includes('rel="stylesheet" href="'+relative+'assets/'+name+'"'),p.route);
+  assert.ok(!html.includes('rel="stylesheet" href="'+relative+'assets/docs.css"'),p.route);
+ }
+});
