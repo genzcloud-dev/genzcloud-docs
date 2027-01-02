@@ -94,5 +94,35 @@
     "group": "Reference",
     "title": "Roadmap",
     "description": "What's available now and what's still in preview."
+  },
+  {
+    "route": "sdk",
+    "group": "Developer resources",
+    "title": "SDKs",
+    "description": "Integrate with GENZCLOUD using the official JavaScript and Python SDKs."
+  },
+  {
+    "route": "examples",
+    "group": "Developer resources",
+    "title": "Examples & templates",
+    "description": "Start with a tested static, portfolio or React/Vite project."
+  },
+  {
+    "route": "errors",
+    "group": "Developer resources",
+    "title": "Error reference",
+    "description": "Understand deployment, authentication and API errors and how to recover."
+  },
+  {
+    "route": "registry",
+    "group": "Developer resources",
+    "title": "Registry guide",
+    "description": "Explore developer tools and understand private package preview access."
+  },
+  {
+    "route": "changelog",
+    "group": "Developer resources",
+    "title": "Changelog",
+    "description": "Track documented product and developer-tool updates."
   }
 ]
