@@ -30,7 +30,10 @@ test("every page uses the exact original GENZCLOUD wordmark and cloud/G icon",as
  const css=await readFile(path.join(dist,"assets/docs.css"),"utf8");
  assert.match(css,/\.brand \.brand-wordmark\{display:block;width:174px;height:auto/);
  assert.match(css,/\.brand \.brand-wordmark\{width:136px;height:auto/);
- assert.match(css,/html\[data-theme=dark\] \.brand-wordmark\{background:#fff/);
+ assert.doesNotMatch(css,/html\[data-theme=dark\] \.brand-wordmark\{background:#fff/);
+ assert.match(css,/\.brand-logo::after[^}]*clip-path:inset\(0 39\.5% 0 27%\)/);
+ assert.match(css,/html\[data-theme=dark\] \.brand-logo::after \{display:block\}/);
+ for(const {p,html} of docs)assert.ok(html.includes('class="brand-logo"'),p.route);
 });
 test("every relative link and asset resolves, and fragment targets exist",async()=>{for(const {p,html} of docs){const current=path.join(dist,pagePath(p));for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const href=m[1];if(/^https:/.test(href))continue;const [url,fragment]=href.split("#");const target=url?path.resolve(path.dirname(current),url):current;assert.ok(target.startsWith(dist+path.sep),href);assert.ok((await stat(target)).isFile(),href+" from "+p.route);if(fragment){const text=await readFile(target,"utf8");assert.ok(text.includes('id="'+fragment+'"'),href+" from "+p.route);}}}});
 test("search index contains one record per route and accurate beta guidance",async()=>{const sandbox={window:{}};vm.runInNewContext(await readFile(path.join(dist,"assets/search-index.js"),"utf8"),sandbox);const records=sandbox.window.GENZ_DOCS;assert.equal(records.length,pages.length);assert.equal(new Set(records.map(r=>r.path)).size,pages.length);assert.ok(records.some(r=>r.text.includes("50 MB")));const auth=records.find(r=>r.path.includes("authenticate"));assert.match(auth.text,/only when enabled/);assert.match(auth.text,/12 hours/);const intro=records[0];assert.match(intro.text,/General backend runtimes and payments remain disabled/);const cmd=records.find(r=>r.path.includes("commands"));assert.match(cmd.text,/genzcloud deploy --project PROJECT_UUID --zip my-site.zip --wait/);});
@@ -51,4 +54,12 @@ try{
  const md=await fetch("http://127.0.0.1:"+port+"/markdown/cli/commands.md");assert.equal(md.status,200);assert.match(await md.text(),/genzcloud projects list/);
  assert.equal((await fetch("http://127.0.0.1:"+port+"/not-found.html")).status,404);
 }finally{child.kill();}
+});
+
+test("intro hero presents real CLI commands and retains documentation links",()=>{
+ const intro=docs[0].html;
+ assert.match(intro,/class="hero-terminal"/);
+ for(const cmd of ["genzcloud --version","genzcloud login","genzcloud projects list"])assert.ok(intro.includes(cmd));
+ assert.ok(intro.includes("get-started/quickstart/index.html"));
+ for(const {p,html} of docs.slice(1))assert.ok(!html.includes('class="hero-terminal"'),p.route);
 });
