@@ -11,7 +11,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."),dist=
 const pages=JSON.parse(await readFile(path.join(root,"content/pages.json"),"utf8"));
 const pagePath=p=>p.route?p.route+"/index.html":"index.html";
 const docs=await Promise.all(pages.map(async p=>({p,html:await readFile(path.join(dist,pagePath(p)),"utf8")})));
-test("all pages render correct heading, accessible navigation and search",()=>{assert.equal(pages.length,16);for(const {p,html} of docs){assert.match(html,/<!doctype html>/);assert.match(html,/aria-label="Documentation"/);assert.match(html,/aria-current="page"/);assert.match(html,/id="search-dialog"/);assert.match(html,/id="theme-toggle"/);assert.match(html,/id="article"/);assert.match(html,/aria-label="Copy this page as Markdown"/);assert.ok(html.includes(p.title.replace("&","&amp;")),p.route);}});
+test("all pages render correct heading, accessible navigation and search",()=>{assert.equal(pages.length,21);for(const {p,html} of docs){assert.match(html,/<!doctype html>/);assert.match(html,/aria-label="Documentation"/);assert.match(html,/aria-current="page"/);assert.match(html,/id="search-dialog"/);assert.match(html,/id="theme-toggle"/);assert.match(html,/id="article"/);assert.match(html,/aria-label="Copy this page as Markdown"/);assert.ok(html.includes(p.title.replace("&","&amp;")),p.route);}});
 test("every page uses the exact original GENZCLOUD wordmark and cloud/G icon",async()=>{
  const logos={"genzcloudlogo.png":"eb7d0cdff43b64484e23bdb8afb633fd8605f2f9a7bff0e6b3c18568776106ac","genzcloud-icon.png":"ec7a9b6bf07adf35e9414b065920fb2eebc2cff254fa135d679042e4f7f4f81d"};
  for(const [name,sha] of Object.entries(logos)){
@@ -73,5 +73,17 @@ test("every generated page references the content-fingerprinted stylesheet",asyn
   const relative="../".repeat(p.route?p.route.split("/").length:0);
   assert.ok(html.includes('rel="stylesheet" href="'+relative+'assets/'+name+'"'),p.route);
   assert.ok(!html.includes('rel="stylesheet" href="'+relative+'assets/docs.css"'),p.route);
+ }
+});
+
+test("developer resources cover five real, searchable documentation sections",async()=>{
+ const required={sdk:["GenzcloudClient","read-only","genzcloud-sdk-js","genzcloud-sdk-python"],examples:["styles.css","npm run build","genzcloud-templates"],errors:["nonempty index.html","Deployment superseded","429"],registry:["openssl version","trivy --version","limited preview"],changelog:["January 2, 2027","0.2.1","0.1.0"]};
+ const sandbox={window:{}};vm.runInNewContext(await readFile(path.join(dist,"assets/search-index.js"),"utf8"),sandbox);
+ for(const [route,keywords] of Object.entries(required)){
+  const page=docs.find(x=>x.p.route===route);assert.ok(page,route);
+  assert.equal(page.p.group,"Developer resources");
+  assert.ok(docs[0].html.includes(route+"/index.html"));
+  const record=sandbox.window.GENZ_DOCS.find(r=>r.path===route+"/index.html");assert.ok(record);
+  for(const k of keywords){assert.ok(record.text.includes(k),route+": "+k);}
  }
 });
